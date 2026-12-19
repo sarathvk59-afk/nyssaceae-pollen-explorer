@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyssaceae Pollen Explorer</title>
+<style>body{font-family:system-ui,sans-serif;background:#f7f5ee;color:#20301f;margin:0}header{text-align:center;padding:2rem 1rem}main{max-width:980px;margin:auto;padding:1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.card{background:#fff;border:1px solid #e2e6da;border-radius:16px;padding:1rem}input,select,button{padding:.65rem .9rem;border-radius:999px;border:1px solid #c9d2c2}button{background:#4a7c59;color:#fff}</style></head>
+<body><header><h1>🌿 Nyssaceae Pollen Explorer</h1><p>Compare pollen morphology in Camptotheca, Davidia, Diplopanax, Mastixia and Nyssa.</p></header>
+<main><input id="q" placeholder="Search genus, trait, region…"> <select id="m"><option value="">All methods</option><option>LM</option><option>SEM</option><option>LM + SEM</option></select> <button id="csv">Download CSV</button>
+<p><strong>Note:</strong> introductory educational summaries — verify against primary literature and herbarium material before research use.</p>
+<section id="grid" class="grid"></section></main>
+<script>
+const DATA=[
+{genus:"Camptotheca",species:"Camptotheca acuminata",region:"China",method:"LM + SEM",traits:"Tricolporate (typical — verify); spheroidal to prolate-spheroidal; reticulate to microreticulate",notes:"Comparative taxon; type material in major herbaria including Paris (P)."},
+{genus:"Davidia",species:"Davidia involucrata",region:"Central China",method:"LM + SEM",traits:"Tricolporate (typical — verify); spheroidal; reticulate",notes:"Handkerchief tree; useful comparison within Nyssaceae."},
+{genus:"Diplopanax",species:"Diplopanax stachyanthus",region:"South China / Vietnam",method:"LM",traits:"Tricolporate (typical — verify); spheroidal to oblate-spheroidal",notes:"Less commonly illustrated; herbarium sampling valuable."},
+{genus:"Mastixia",species:"Mastixia spp.",region:"South & Southeast Asia",method:"LM + SEM",traits:"Tricolporate (typical — verify); spheroidal to prolate; reticulate",notes:"Fossil Mastixia-type pollen important in European palaeobotany."},
+{genus:"Nyssa",species:"Nyssa sylvatica / N. aquatica",region:"Eastern North America; Asia",method:"LM + SEM",traits:"Tricolporate (typical — verify); spheroidal; reticulate to microreticulate",notes:"Name-giving genus; compare modern and fossil Nyssa-type grains."}];
+const grid=document.getElementById('grid'),q=document.getElementById('q'),m=document.getElementById('m');
+function render(){const t=q.value.toLowerCase();grid.innerHTML=DATA.filter(d=>(!m.value||d.method===m.value)&&JSON.stringify(d).toLowerCase().includes(t)).map(d=>`<article class="card"><h2><em>${d.genus}</em></h2><p><em>${d.species}</em></p><p><b>Region:</b> ${d.region}<br><b>Method:</b> ${d.method}<br><b>Traits:</b> ${d.traits}</p><p>${d.notes}</p></article>`).join('')||'<p>No matches.</p>'}
+q.oninput=render;m.onchange=render;render();
+document.getElementById('csv').onclick=()=>{const s=[Object.keys(DATA[0]).join(','),...DATA.map(d=>Object.values(d).map(v=>'"'+String(v).replaceAll('"','""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='nyssaceae-pollen.csv';a.click()};
+</script></body></html>
